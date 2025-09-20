@@ -1,0 +1,174 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+.hero {
+    background: url("background.jpg") no-repeat center top; /* shorthand */
+    background-size: cover;   /* makes it cover entire div */
+    height: 100vh;
+    width: 100%;
+    background-color: rgb(14, 14, 14);
+    display: flex;
+    align-items: center;
+    transition: filter 0.5s ease;
+    filter: brightness(30%);
+}
+
+.car {
+    margin-top: 340px;
+    margin-left: 30px;
+    position: relative;
+    filter: brightness(30%);
+}
+
+.car img {
+    width : 500px;
+    height: auto;
+}
+
+/* Bulbs base */
+.right-bulb,
+.left-bulb {
+    position: absolute;
+    background-color: rgb(79, 72, 72); /* bulb off color */
+    border-radius: 50%;
+    transition: all 0.5s ease; /* smooth effect */
+}
+
+/* Right bulb size & position */
+.right-bulb {
+    height: 25px;
+    width: 40px;
+    top: 38%;
+    right: 13%;
+}
+
+/* Left bulb size & position */
+.left-bulb {
+    height: 25px;
+    width: 80px;
+    top: 40%;
+    left: 36%;
+    rotate: 12deg;
+}
+
+/* On hover - bulbs turn bright and glow */
+.car:hover .right-bulb,
+.car:hover .left-bulb {
+    background-color: #fff; /* bulb on */
+    box-shadow: 0 0 30px 15px rgba(255, 255, 200, 0.7),
+                0 0 60px 30px rgba(255, 255, 200, 0.5);
+}
+
+/* On hover - bulbs glow, car brightens, hero lights up */
+.hero:hover .car {
+    filter: brightness(80%);
+}
+
+.hero:hover .right-bulb,
+.hero:hover .left-bulb {
+    background-color: #eadbdb;
+    box-shadow: 0 0 40px 20px rgba(255, 255, 255, 0.1),
+                0 0 80px 40px rgba(255, 255, 255, 0.1);
+}
+
+.hero:hover::after {
+    background: radial-gradient(
+        ellipse at center top,
+        rgba(255, 255, 200, 0.5) 0%,
+        rgba(0, 0, 0, 0.3) 100%
+    );
+}
+
+/* Light overlay that covers the entire hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 200, 0); /* initially transparent */
+    pointer-events: none;
+    transition: background 0.5s ease;
+    z-index: 1; /* behind car & bulbs */
+}
+
+/* Hover effect */
+.hero:hover .car {
+    filter: brightness(80%);
+}
+
+.content {
+    margin-top: 300px;
+    margin-left: 260px;
+    font-weight: 900;
+    color: black;
+    max-width: 400px;
+    font-family: 'Cormorant Garamond', serif; /* elegant serif */
+}
+
+.content h1 {
+    font-size: 3rem;      /* large, eye-catching */
+    font-weight: 700;     /* bold */
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.content p {
+    width: 350px;
+    font-size: 1.2rem;    /* readable paragraph */
+    line-height: 1.6;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.content button {
+    background-color: black;  /* subtle accent color */
+    color: #000000;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.content button:hover {
+    background-color: #ff4757;
+    transform: scale(1.05);
+}
+
+.hero:hover .content button {
+    background-color: black;  /* subtle accent color */
+    color: #fff;
+}
+
+.hero:hover {
+    filter: brightness(70%);
+}
+
+.hero:hover .right-bulb,
+.hero:hover .left-bulb {
+    background-color: #fff;
+    box-shadow: 0 0 40px 20px rgba(255, 255, 255, 0.7),
+                0 0 80px 40px rgba(255, 255, 255, 0.9);
+}
+
+.hero:hover .content {
+    color: rgb(255, 244, 244);
+    filter: brightness(100%);
+    text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Full hero lighting on hover */
+.hero:hover::before {
+    background: radial-gradient(
+        ellipse at center top,
+        rgba(255, 255, 200, 0.4) 0%,  /* bright area starting near bulbs */
+        rgba(255, 255, 200, 0.2) 30%,
+        rgba(0, 0, 0, 0.2) 100%       /* fade out at bottom */
+    );
+}
